@@ -1,0 +1,32 @@
+Data Analyst — Job Description
+
+Role: Data Analyst
+Location: Hybrid / Remote
+Experience Level: Entry Level – 2 Years
+
+Role Overview
+We are seeking a Data Analyst to transform raw data into meaningful insights that drive business decisions. The ideal candidate has strong analytical skills, experience with data visualization tools, and the ability to communicate insights clearly to technical and non-technical stakeholders.
+You will work with cross-functional teams including product, engineering, and marketing to analyze datasets, build dashboards, and support data-driven strategies.
+Key Responsibilities
+Collect, clean, and analyze structured and unstructured datasets from multiple sources.
+Perform exploratory data analysis (EDA) to identify patterns, trends, and anomalies.
+Build interactive dashboards and reports using tools such as Excel, Power BI, Looker, or Tableau.
+Write optimized SQL queries to extract and manipulate large datasets.
+Develop data visualizations that clearly communicate insights to stakeholders.
+Collaborate with product and engineering teams to define data requirements and metrics.
+Automate repetitive data processing tasks using Python or R.
+Monitor data quality and perform data validation checks.
+Assist in building predictive models and machine learning pipelines for business forecasting.
+Required Skill
+Strong knowledge of Python for data analysis (Pandas, NumPy)
+Experience writing SQL queries for data extraction
+Proficiency in data visualization tools such as Looker Studio
+Experience with Excel / Google Sheets for data analysis
+Understanding of statistics and data modeling concepts
+Familiarity with data cleaning and preprocessing techniques
+Strong analytical thinking and problem-solving skills
+Ability to communicate insights clearly to non-technical stakeholders
+Preferred Skills
+Experience with machine learning libraries such as Scikit-learn
+Experience working with ETL pipelines
+Experience with dashboarding tools such as IBM Cognos or Looker Studio

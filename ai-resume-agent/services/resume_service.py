@@ -1,20 +1,25 @@
+import os
 import uuid
+import json
+import re
 from core.profile_loader import ProfileLoader
-from core.job_parser import JobParser
-from core.keyword_matcher import KeywordMatcher
-from core.resume_builder import ResumeBuilder
+from core.profile_compressor import ProfileCompressor
 from services.ats_optimizer import ATSOptimizer
 from utils.pdf_exporter import PDFExporter
+from ai.gemini_client import gemini_client
 from utils.logger import logger
 
 class ResumeService:
     def __init__(self):
         self.profile_loader = ProfileLoader()
-        self.job_parser = JobParser()
-        self.keyword_matcher = KeywordMatcher()
-        self.resume_builder = ResumeBuilder()
+        self.profile_compressor = ProfileCompressor()
         self.ats_optimizer = ATSOptimizer()
         self.pdf_exporter = PDFExporter()
+        
+        # Load unified prompt
+        prompt_path = os.path.join("prompts", "unified_prompt.txt")
+        with open(prompt_path, "r") as f:
+            self.unified_prompt = f.read()
 
     def generate_tailored_resume(self, job_description: str) -> dict:
         request_id = str(uuid.uuid4())[:8]
@@ -27,22 +32,26 @@ class ResumeService:
             logger.error(f"[{request_id}] Master profile could not be loaded.")
             raise ValueError("Master profile not found or invalid.")
 
-        # 2. Parse Job Description
-        logger.info(f"[{request_id}] Parsing job description...")
-        job_criteria = self.job_parser.parse(job_description)
+        # 2. Compress profile for token efficiency
+        logger.info(f"[{request_id}] Compressing profile for token efficiency...")
+        compressed_profile = self.profile_compressor.compress(profile_data)
 
-        # 3. Match Skills
-        logger.info(f"[{request_id}] Matching keywords...")
-        match_data = self.keyword_matcher.match(job_criteria, profile_data)
-        logger.info(f"[{request_id}] Match Score: {match_data.get('match_score')}%")
+        # 3. Single Gemini call — keywords + matching + resume generation
+        logger.info(f"[{request_id}] Generating resume with single AI call...")
+        prompt = self.unified_prompt.replace("{job_description}", job_description)
+        prompt = prompt.replace("{compressed_profile}", compressed_profile)
+        
+        raw_response = gemini_client.generate_resume(prompt)
+        
+        # 4. Parse the structured response
+        logger.info(f"[{request_id}] Parsing AI response...")
+        analysis, resume_text = self._parse_response(raw_response)
+        
+        logger.info(f"[{request_id}] Match Score: {analysis.get('match_score', 'N/A')}%")
 
-        # 4. Build Initial Resume Structure with Gemini
-        logger.info(f"[{request_id}] Generating tailored resume with AI...")
-        raw_resume = self.resume_builder.build_resume(job_description, profile_data, match_data)
-
-        # 5. Optimize for ATS Formatting
+        # 5. Optimize for ATS formatting
         logger.info(f"[{request_id}] Applying ATS formatting rules...")
-        optimized_resume = self.ats_optimizer.optimize(raw_resume)
+        optimized_resume = self.ats_optimizer.optimize(resume_text)
 
         # 6. Export PDF
         logger.info(f"[{request_id}] Exporting final document...")
@@ -52,7 +61,49 @@ class ResumeService:
         return {
             "status": "success",
             "pdf_path": output_path,
-            "match_score": match_data.get("match_score"),
-            "missing_keywords": match_data.get("missing_skills"),
-            "job_title_detected": job_criteria.get("role_title")
+            "match_score": analysis.get("match_score", 0),
+            "matched_keywords": analysis.get("matched_skills", []),
+            "missing_keywords": analysis.get("missing_skills", []),
+            "project_order": analysis.get("project_order", []),
+            "job_title_detected": analysis.get("role_title", "Unknown"),
+            "api_calls_used": 1
         }
+    
+    def _parse_response(self, raw_response: str) -> tuple:
+        """Parse the structured response from the unified Gemini call."""
+        analysis = {}
+        resume_text = ""
+        
+        # Extract analysis JSON
+        analysis_match = re.search(
+            r'===ANALYSIS_START===\s*(.*?)\s*===ANALYSIS_END===',
+            raw_response,
+            re.DOTALL
+        )
+        if analysis_match:
+            try:
+                json_str = analysis_match.group(1).strip()
+                # Clean any markdown code fences from JSON
+                json_str = re.sub(r'^```(?:json)?\s*\n?', '', json_str)
+                json_str = re.sub(r'\n?```\s*$', '', json_str)
+                analysis = json.loads(json_str)
+            except json.JSONDecodeError as e:
+                logger.error(f"Failed to parse analysis JSON: {e}")
+        
+        # Extract resume markdown
+        resume_match = re.search(
+            r'===RESUME_START===\s*(.*?)\s*===RESUME_END===',
+            raw_response,
+            re.DOTALL
+        )
+        if resume_match:
+            resume_text = resume_match.group(1).strip()
+        else:
+            # Fallback: if markers not found, use everything after analysis
+            if analysis_match:
+                resume_text = raw_response[analysis_match.end():].strip()
+            else:
+                resume_text = raw_response
+        
+        return analysis, resume_text
+

@@ -1,43 +1,151 @@
 {
- "personal_info": {
-  "name": "Your Name",
-  "email": "youremail@example.com",
-  "github": "https://github.com/yourusername",
-  "linkedin": "https://linkedin.com/in/yourusername"
- },
+  "personal_info": {
+    "name": "Atishay Jain",
+    "email": "ajain8_be23@thapar.edu",
+    "phone": "+91 9646009828",
+    "github": "github.com/Atishay9828",
+    "linkedin": "linkedin.com/in/atishay9828",
+    "location": "Ludhiana, Punjab, India"
+  },
 
- "education": [
-  {
-   "degree": "B.S. Computer Science",
-   "university": "Your University",
-   "cgpa": "3.8/4.0",
-   "year": "2020 - 2024"
-  }
- ],
+  "education": [
+    {
+      "degree": "Bachelor of Engineering in Computer Engineering",
+      "university": "Thapar Institute of Engineering and Technology",
+      "location": "Patiala, Punjab",
+      "cgpa": "8.03",
+      "year": "Aug 2023 - Jun 2027",
+      "coursework": [
+        "Data Analysis",
+        "Machine Learning",
+        "Data Visualization",
+        "Database Systems",
+        "Computer Engineering Fundamentals"
+      ]
+    },
+    {
+      "degree": "12th Grade - Science",
+      "university": "Sacred Heart Senior Secondary School",
+      "location": "Ludhiana, Punjab",
+      "percentage": "94.2%",
+      "year": "Apr 2021 - Apr 2023"
+    }
+  ],
 
- "skills": {
-  "languages": ["Python", "JavaScript", "TypeScript"],
-  "frameworks": ["React", "FastAPI", "Node.js"],
-  "tools": ["Git", "Docker", "Linux"],
-  "cloud": ["AWS", "GCP"],
-  "databases": ["PostgreSQL", "MongoDB"]
- },
+  "skills": {
+    "languages": [
+      "Python",
+      "SQL",
+      "R"
+    ],
+    "frameworks": [
+      "FastAPI",
+      "React"
+    ],
+    "tools": [
+      "Git",
+      "Docker",
+      "REST APIs"
+    ],
+    "data_analysis": [
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn"
+    ],
+    "databases": [
+      "SQLite",
+      "MongoDB"
+    ],
+    "visualization": [
+      "MS Excel",
+      "IBM Cognos",
+      "Google Looker Studio",
+      "Google Sheets"
+    ],
+    "other": [
+      "Exploratory Data Analysis",
+      "Data Visualization",
+      "Machine Learning Systems",
+      "Recommendation Systems",
+      "Dashboard Development"
+    ]
+  },
 
- "projects": [
-  {
-   "name": "AI Resume Engine",
-   "description": "An ATS-optimized resume generator tailored to specific job descriptions.",
-   "technologies": ["Python", "FastAPI", "Gemini API"],
-   "impact": "Increased application response rate by automatically matching 100% of required keywords."
-  }
- ],
+  "experience": [
+    {
+      "role": "Finance and Documentation Manager",
+      "company": "TEDxTIET",
+      "location": "Patiala, Punjab",
+      "date": "Aug 2025 - Feb 2026",
+      "description": "Managed financial planning, documentation processes, and budget tracking for a large-scale TEDx event.",
+      "bullets": [
+        "Oversaw a budget of ₹3.5 lakh for TEDxTIET 2025 with structured allocation and expense tracking.",
+        "Improved transparency and compliance by streamlining documentation and sponsor reporting processes.",
+        "Managed financial records, conducted variance analysis, and optimized fund distribution across teams."
+      ],
+      "technologies": [
+        "Excel",
+        "Data Analysis",
+        "Budgeting"
+      ]
+    }
+  ],
 
- "experience": [
-  {
-   "role": "Software Engineer Intern",
-   "company": "Tech Corp",
-   "description": "Developed internal tools and APIs to automate data processing pipelines.",
-   "technologies": ["Python", "FastAPI", "AWS"]
-  }
- ]
+  "projects": [
+    {
+      "name": "Hybrid GenAI Transaction Categorization",
+      "description": "Privacy-first offline AI system that categorizes financial transactions using an ONNX DistilBERT classifier with local LLM explainability.",
+      "impact": "Provides structured financial insights while maintaining full offline privacy.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Transformers",
+        "ONNX",
+        "React",
+        "LLM"
+      ],
+      "github": "github.com/Atishay9828/Hybrid-GenAI-Transaction-Categorization"
+    },
+    {
+      "name": "TIET Loop",
+      "description": "Campus event platform with chat, carpooling, and personalized recommendations.",
+      "impact": "Centralized event discovery with real-time messaging and recommendation engine.",
+      "technologies": [
+        "React",
+        "FastAPI",
+        "WebSockets",
+        "SQLite",
+        "Cosine Similarity",
+        "Google Maps API"
+      ],
+      "github": "github.com/Atishay9828/TIET-LOOP"
+    },
+    {
+      "name": "Fast and Curious Car Analysis",
+      "description": "Exploratory data analysis on a 407-row automotive dataset exploring performance and manufacturing trends.",
+      "impact": "Extracted regional and temporal insights using statistical and graphical analysis.",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn",
+        "Data Visualization"
+      ],
+      "github": "github.com/Atishay9828/Fast-and-Curious_Car-Analysis"
+    }
+  ],
+
+  "certifications": [
+    {
+      "name": "Excel Basics for Data Analysis",
+      "provider": "IBM",
+      "date": "Feb 2026"
+    },
+    {
+      "name": "Data Visualization and Dashboards with Excel and Cognos",
+      "provider": "IBM",
+      "date": "Feb 2026"
+    }
+  ]
 }

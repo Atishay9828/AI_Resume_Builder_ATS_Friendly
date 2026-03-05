@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <style>
+        @page {
+            margin: 0.5in;
+        }
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            max-width: 8.5in; 
+            margin: 0 auto; 
+            padding: 0; 
+            line-height: 1.4; 
+            color: #111;
+            font-size: 11pt;
+        }
+        h1 { 
+            font-size: 24pt; 
+            text-transform: uppercase; 
+            margin-bottom: 5px; 
+            text-align: center;
+            font-weight: 700;
+        }
+        h2 { 
+            font-size: 14pt; 
+            text-transform: uppercase; 
+            border-bottom: 1pt solid #000; 
+            margin-top: 15px; 
+            margin-bottom: 8px; 
+            padding-bottom: 2px;
+            font-weight: 600;
+            color: #222;
+        }
+        h3 { 
+            font-size: 12pt; 
+            margin-bottom: 2px; 
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        p { 
+            margin: 4px 0; 
+        }
+        ul { 
+            padding-left: 20px; 
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        li { 
+            margin-bottom: 4px; 
+        }
+        .header-contact {
+            text-align: center;
+            font-size: 10pt;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        a {
+            color: #111;
+            text-decoration: none;
+        }
+        .date-location {
+            float: right;
+            font-weight: normal;
+            font-size: 11pt;
+            color: #444;
+        }
+        .clear {
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+    {{ content }}
+</body>
+</html>

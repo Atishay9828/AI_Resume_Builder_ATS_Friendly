@@ -1,124 +1,69 @@
 import os
 import markdown
 import pdfkit
+from jinja2 import Environment, FileSystemLoader
 from utils.logger import logger
+from config.settings import settings
 
 
 class PDFExporter:
 
     def __init__(self):
         """
-        Configure wkhtmltopdf path if needed.
+        Configure wkhtmltopdf path.
         """
+        # Auto-detect common install locations
         wkhtmltopdf_path = os.getenv("WKHTMLTOPDF_PATH")
+        default_path = r"C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe"
 
         if wkhtmltopdf_path and os.path.exists(wkhtmltopdf_path):
             self.config = pdfkit.configuration(wkhtmltopdf=wkhtmltopdf_path)
+        elif os.path.exists(default_path):
+            self.config = pdfkit.configuration(wkhtmltopdf=default_path)
         else:
             self.config = None
-
+        # Setup Jinja environment
+        self.template_dir = os.path.join(settings.DATA_DIR, "resume_templates")
+        self.env = Environment(loader=FileSystemLoader(self.template_dir))
+        
     def export(self, markdown_text: str, filename: str) -> str:
         """
-        Converts markdown resume to PDF.
+        Converts markdown resume to PDF using templates.
         """
         try:
-            # Convert markdown → HTML
+            # Convert markdown to HTML
             html_text = markdown.markdown(markdown_text)
-
-            styled_html = f"""
-            <html>
-                <head>
-                    <meta charset="UTF-8">
-                    <style>
-                        body {{
-                            font-family: Arial, sans-serif;
-                            max-width: 800px;
-                            margin: 0 auto;
-                            padding: 40px;
-                            line-height: 1.6;
-                            color: #333;
-                        }}
-
-                        h1 {{
-                            font-size: 24px;
-                            text-transform: uppercase;
-                            border-bottom: 2px solid #333;
-                            margin-bottom: 20px;
-                        }}
-
-                        h2 {{
-                            font-size: 18px;
-                            text-transform: uppercase;
-                            border-bottom: 1px solid #ccc;
-                            margin-top: 30px;
-                            margin-bottom: 15px;
-                        }}
-
-                        h3 {{
-                            font-size: 16px;
-                            margin-bottom: 5px;
-                        }}
-
-                        p {{
-                            margin: 5px 0;
-                        }}
-
-                        ul {{
-                            padding-left: 20px;
-                        }}
-
-                        li {{
-                            margin-bottom: 5px;
-                        }}
-                    </style>
-                </head>
-                <body>
-                    {html_text}
-                </body>
-            </html>
-            """
-
-            # Ensure directory exists
-            output_dir = os.path.join("outputs", "resumes")
+            
+            # Load the ATS HTML template
+            template = self.env.get_template("ats_template.html")
+            
+            # Render the final HTML string
+            styled_html = template.render(content=html_text)
+            
+            output_dir = os.path.join(settings.OUTPUT_DIR, "resumes")
             os.makedirs(output_dir, exist_ok=True)
-
             output_path = os.path.join(output_dir, filename)
-
+            
+            # Using pdfkit requires wkhtmltopdf installed on the system
             options = {
-                "page-size": "Letter",
-                "margin-top": "0.75in",
-                "margin-right": "0.75in",
-                "margin-bottom": "0.75in",
-                "margin-left": "0.75in",
-                "encoding": "UTF-8",
-                "quiet": ""
+                'page-size': 'Letter',
+                'margin-top': '0',
+                'margin-right': '0',
+                'margin-bottom': '0',
+                'margin-left': '0',
+                'encoding': "UTF-8",
+                'no-outline': None,
+                'disable-smart-shrinking': ''
             }
-
-            pdfkit.from_string(
-                styled_html,
-                output_path,
-                configuration=self.config,
-                options=options
-            )
-
+            pdfkit.from_string(styled_html, output_path, options=options, configuration=self.config)
+            
             logger.info(f"Successfully generated PDF: {output_path}")
             return output_path
-
         except Exception as e:
-
             logger.error(f"Error generating PDF: {str(e)}")
-
-            # Fallback → save markdown
-            output_dir = os.path.join("outputs", "resumes")
-            os.makedirs(output_dir, exist_ok=True)
-
-            fallback_path = os.path.join(
-                output_dir,
-                filename.replace(".pdf", ".md")
-            )
-
-            with open(fallback_path, "w", encoding="utf-8") as f:
+            # Fallback to saving as markdown natively
+            output_path = os.path.join(settings.OUTPUT_DIR, "resumes", filename.replace(".pdf", ".md"))
+            with open(output_path, "w", encoding="utf-8") as f:
                 f.write(markdown_text)
-
-            logger.info(f"Saved Markdown fallback: {fallback_path}")
-            return fallback_path
+            logger.info(f"Saved Markdown fallback: {output_path}")
+            return output_path

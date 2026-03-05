@@ -13,13 +13,14 @@ class ResumeBuilder:
         Construct the resume using the master profile and the job description.
         Feeds everything into Gemini to rewrite it properly.
         """
-        # We can construct a tailored subset of the profile here, but for simplicity
-        # we pass the whole profile and let the AI extract what's relevant, with strict
-        # instructions not to hallucinate.
-        
         profile_string = json.dumps(profile_data, indent=2)
+        
+        # Build the project order string from match_data
+        project_order = match_data.get("project_order", [])
+        project_order_str = ", ".join(f"{i+1}. {name}" for i, name in enumerate(project_order)) if project_order else "Use default order from profile"
         
         prompt = self.prompt_template.replace("{job_description}", job_description)
         prompt = prompt.replace("{profile_data}", profile_string)
+        prompt = prompt.replace("{project_order}", project_order_str)
         
         return gemini_client.generate_resume(prompt)
