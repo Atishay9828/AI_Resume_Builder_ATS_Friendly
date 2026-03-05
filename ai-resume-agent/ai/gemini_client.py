@@ -4,8 +4,8 @@ from config.gemini_config import configure_gemini, generation_config
 class GeminiClient:
     def __init__(self):
         configure_gemini()
-        # Use gemini-1.5-pro or gemini-pro
-        self.model = genai.GenerativeModel("gemini-1.5-pro", generation_config=generation_config)
+        # Fallback to gemini-2.5-flash due to API quotas on pro models
+        self.model = genai.GenerativeModel("models/gemini-2.5-flash", generation_config=generation_config)
 
     def generate_resume(self, prompt: str) -> str:
         """Sends the resume generation prompt to Gemini"""
