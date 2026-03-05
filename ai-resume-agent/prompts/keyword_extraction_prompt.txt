@@ -1,0 +1,15 @@
+You are an expert technical recruiter and ATS parsing engine.
+
+Extract the following information from the provided job description and return it STRICTLY as a JSON object. Do not include any markdown formatting, code blocks, or explanations outside of the JSON structure.
+
+Required JSON Structure:
+{
+ "role_title": "extracted job title",
+ "experience_level": "entry, mid, senior, lead, etc.",
+ "required_skills": ["skill1", "skill2"],
+ "preferred_skills": ["skill3", "skill4"],
+ "responsibilities": ["resp1", "resp2"]
+}
+
+Job Description:
+{job_description}
