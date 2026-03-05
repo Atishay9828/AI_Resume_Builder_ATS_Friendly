@@ -1,12 +1,10 @@
-You are a professional cover letter writer.
+Write a professional cover letter using the candidate profile.
 
-Write a compelling cover letter for the following job using the candidate's profile data.
-Do NOT invent experience or skills.
-
-Ensure the following:
-- Professional tone and standard letter format
-- Highlight the most relevant skills matching the job description
-- Connect past experience to the employer's needs
+Rules:
+- Do not invent experience
+- Highlight skills matching the job description
+- Connect past work to the company's needs
+- Use standard business letter format
 
 Job Description:
 {job_description}

@@ -14,26 +14,24 @@ class GeminiClient:
         self.models = [genai.GenerativeModel(m, generation_config=generation_config) for m in MODEL_CHAIN]
 
     def _call_with_fallback(self, prompt: str) -> str:
-        """Try each model in the chain. On rate limit, try next model or retry after delay."""
-        for i, model in enumerate(self.models):
-            try:
-                response = model.generate_content(prompt)
-                return response.text
-            except Exception as e:
-                error_str = str(e)
-                if "429" in error_str or "quota" in error_str.lower():
-                    print(f"  [Rate limit hit on {MODEL_CHAIN[i]}]")
-                    if i < len(self.models) - 1:
-                        print(f"  [Falling back to {MODEL_CHAIN[i+1]}...]")
+
+        for model in self.models:
+            retries = 3
+            for attempt in range(retries):
+                try:
+                    response = model.generate_content(prompt)
+                    return response.text
+                    
+                except Exception as e:
+                    if "429" in str(e):
+                        wait = (2 ** attempt) + random.uniform(0, 1)
+                        print(f"[Rate limit] retrying in {wait:.2f}s")
+                        time.sleep(wait)
                         continue
                     else:
-                        print(f"  [All models rate-limited. Retrying in 60s...]")
-                        time.sleep(60)
-                        response = model.generate_content(prompt)
-                        return response.text
-                else:
-                    raise e
-        raise Exception("All models failed.")
+                        raise e
+
+        raise Exception("All Gemini models failed.")
 
     def generate_resume(self, prompt: str) -> str:
         """Sends the resume generation prompt to Gemini"""
