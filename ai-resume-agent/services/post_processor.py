@@ -42,13 +42,18 @@ class PostProcessor:
                 date = edu.get("year", "")
                 coursework = ", ".join(edu.get("coursework", []))
                 
-                # We use markdown="1" so python-markdown still parses bold/italics inside the div
+                # Clean compact format without bolding, relying on nl2br for single line breaks
                 edu_html += f"<div class=\"section\" markdown=\"1\">\n"
-                edu_html += f"**{degree}** <span style=\"float: right;\">{date}</span><br/>\n"
-                edu_html += f"*{uni}*<br/>\n"
-                edu_html += f"**CGPA:** {cgpa}<br/>\n"
+                edu_html += f"{degree} <span style=\"float: right;\">{date}</span>\n"
+                edu_html += f"{uni}\n"
+                
+                if cgpa:
+                    label = "Percentage:" if "%" in cgpa else "CGPA:"
+                    edu_html += f"{label} {cgpa}\n"
+                    
                 if coursework:
-                    edu_html += f"**Coursework:** {coursework}\n"
+                    edu_html += f"Coursework: {coursework}\n"
+                    
                 edu_html += f"</div>\n\n"
                 
             markdown_resume = markdown_resume[:edu_match.start()] + edu_html + markdown_resume[edu_match.end():]
