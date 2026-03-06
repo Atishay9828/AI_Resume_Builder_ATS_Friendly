@@ -24,12 +24,13 @@ export default function Dashboard() {
     };
 
     return (
-        <div className="min-h-screen bg-background text-foreground p-4 md:p-8 flex flex-col font-sans transition-colors duration-300">
-            <div className="max-w-[1400px] mx-auto w-full flex flex-col gap-6">
-                <Header />
+        <div className="min-h-screen bg-neutral-950 text-neutral-200 font-sans antialiased">
+            <Header />
 
+            <div className="max-w-[1400px] mx-auto w-full px-6 py-8 flex flex-col gap-6">
                 {error && (
-                    <div className="p-4 bg-destructive/10 text-destructive border border-destructive/20 rounded-lg w-full text-center font-medium shadow-sm">
+                    <div className="p-4 rounded-xl text-center font-medium text-rose-400"
+                        style={{ background: "rgba(244,63,94,0.08)", border: "1px solid rgba(244,63,94,0.2)" }}>
                         {error}
                     </div>
                 )}
@@ -40,7 +41,6 @@ export default function Dashboard() {
                         <div className="flex-1 min-h-[400px]">
                             <JobInputCard onGenerate={handleGenerate} isLoading={isLoading} />
                         </div>
-
                         <div className="min-h-[300px]">
                             <AnalysisCard result={result} isLoading={isLoading} />
                         </div>

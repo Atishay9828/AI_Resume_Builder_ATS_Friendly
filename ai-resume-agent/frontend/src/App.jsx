@@ -1,12 +1,7 @@
 import Dashboard from "./pages/Dashboard";
-import { ThemeProvider } from "@/components/theme-provider";
 
 function App() {
-  return (
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-      <Dashboard />
-    </ThemeProvider>
-  );
+  return <Dashboard />;
 }
 
 export default App;

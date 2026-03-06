@@ -3,14 +3,11 @@ import random
 import google.generativeai as genai
 from config.gemini_config import configure_gemini, generation_config
 
-# Model fallback chain (User requested trying newer versions like 3.1, 3.0 first)
+# Model fallback chain (best quality → fastest)
 MODEL_CHAIN = [
-    "models/gemini-3.1-pro",
-    "models/gemini-3.1-flash",
-    "models/gemini-3.0-pro",
-    "models/gemini-3.0-flash",
     "models/gemini-2.5-pro",
     "models/gemini-2.5-flash",
+    "models/gemini-2.0-flash",
 ]
 
 class GeminiClient:

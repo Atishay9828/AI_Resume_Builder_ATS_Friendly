@@ -1,18 +1,23 @@
-import { ThemeToggle } from "./ThemeToggle";
-
 export default function Header() {
     return (
-        <header className="flex flex-col md:flex-row items-start md:items-center justify-between pb-6 border-b border-border/40">
-            <div className="space-y-1">
-                <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-neutral-900 to-neutral-500 dark:from-neutral-100 dark:to-neutral-500 bg-clip-text text-transparent">
-                    AI Resume Generator
-                </h1>
-                <p className="text-sm font-medium text-muted-foreground/80">
-                    Paste a job description to instantly generate a tailored ATS resume.
-                </p>
-            </div>
-            <div className="mt-4 md:mt-0 flex items-center space-x-4">
-                <ThemeToggle />
+        <header className="w-full backdrop-blur-xl bg-black/40 border-b border-white/10 sticky top-0 z-50">
+            <div className="max-w-[1400px] mx-auto flex items-center justify-between h-16 px-6">
+                <div>
+                    <h1 className="text-xl font-bold text-white tracking-tight">
+                        AI Resume Generator
+                    </h1>
+                    <p className="text-xs text-gray-400 mt-0.5">
+                        Paste a job description to instantly generate a tailored ATS resume.
+                    </p>
+                </div>
+                <button
+                    onClick={() => {
+                        document.documentElement.classList.toggle("dark");
+                    }}
+                    className="px-3 py-1 text-sm rounded-full bg-white/10 hover:bg-white/20 transition"
+                >
+                    🌙 Dark
+                </button>
             </div>
         </header>
     );
