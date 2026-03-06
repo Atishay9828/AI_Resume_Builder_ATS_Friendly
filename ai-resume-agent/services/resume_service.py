@@ -23,7 +23,7 @@ class ResumeService:
         with open(prompt_path, "r") as f:
             self.unified_prompt = f.read()
 
-    def generate_tailored_resume(self, job_description: str) -> dict:
+    def generate_tailored_resume(self, job_description: str, job_title: str = "") -> dict:
         request_id = str(uuid.uuid4())[:8]
         logger.info(f"[{request_id}] Starting resume generation pipeline.")
         
@@ -62,7 +62,7 @@ class ResumeService:
 
         # 5. Apply Post Processing (Injects data without LLM overhead)
         logger.info(f"[{request_id}] Injecting static profile data (LinkedIn, Links, etc.)...")
-        processed_resume = self.post_processor.process(resume_text, profile_data, "atishay9828")
+        processed_resume = self.post_processor.process(resume_text, profile_data, "atishay9828", job_title)
 
         # 6. Optimize for ATS formatting
         logger.info(f"[{request_id}] Applying ATS formatting rules...")

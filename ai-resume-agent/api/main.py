@@ -12,6 +12,7 @@ resume_service = ResumeService()
 
 class GenerateRequest(BaseModel):
     job_description: str
+    job_title: str = ""
 
 @app.post("/generate-resume")
 def generate_resume(request: GenerateRequest):
@@ -21,7 +22,7 @@ def generate_resume(request: GenerateRequest):
         raise HTTPException(status_code=400, detail="job_description cannot be empty")
         
     try:
-        result = resume_service.generate_tailored_resume(request.job_description)
+        result = resume_service.generate_tailored_resume(request.job_description, request.job_title)
         return result
     except Exception as e:
         logger.error(f"Failed to generate resume: {str(e)}")

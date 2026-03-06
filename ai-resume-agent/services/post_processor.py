@@ -1,7 +1,7 @@
 import re
 
 class PostProcessor:
-    def process(self, markdown_resume: str, profile_data: dict, linkedin_username: str) -> str:
+    def process(self, markdown_resume: str, profile_data: dict, linkedin_username: str, job_title: str = "") -> str:
         """
         Enhances the AI's markdown output with structured profile data and HTML wrappers
         to ensure visual appeal and proper page breaking, without increasing LLM prompt context length.
@@ -27,7 +27,8 @@ class PostProcessor:
         
         contact_line = " | ".join(contact_parts)
         
-        header_markdown = f"# {name}\n\n<div class=\"header-contact\" markdown=\"1\">\n{contact_line}\n</div>\n\n"
+        job_title_html = f"<div style=\"text-align: center; font-size: 14pt; font-weight: 600; margin-top: -8px; margin-bottom: 8px; color: #333;\">{job_title}</div>\n\n" if job_title else ""
+        header_markdown = f"# {name}\n\n{job_title_html}<div class=\"header-contact\" markdown=\"1\">\n{contact_line}\n</div>\n\n"
         markdown_resume = header_markdown + markdown_resume
 
         # 2. Format Education Section
