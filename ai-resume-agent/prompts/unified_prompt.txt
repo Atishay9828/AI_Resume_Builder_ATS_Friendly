@@ -22,13 +22,13 @@ OUTPUT FORMAT (strict):
  "preferred_skills": [],
  "matched_skills": [],
  "missing_skills": [],
- "match_score": 0,
+ "match_score": 0.0,
  "project_order": []
 }
 ===ANALYSIS_END===
 
 ===RESUME_START===
-ATS optimized resume in Markdown
+[ATS optimized resume in Markdown]
 ===RESUME_END===
 
 RULES:
@@ -37,6 +37,8 @@ RULES:
 - Simple markdown, single column
 - Bullet points with "-"
 - Include metrics or technical details where possible
+- Group skills by category on separate lines (e.g. Programming, Data Analysis, Visualization, Databases, Tools)
+- OUTPUT STRICTLY VALID JSON. Do NOT use literal newlines (\n) inside JSON strings.
 
 SECTION ORDER:
 Summary

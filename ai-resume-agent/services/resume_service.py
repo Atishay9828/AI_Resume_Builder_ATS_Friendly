@@ -38,12 +38,20 @@ class ResumeService:
 
         # 3. Single Gemini call — keywords + matching + resume generation
         logger.info(f"[{request_id}] Generating resume with single AI call...")
-        prompt = self.unified_prompt.format(
-            job_description=job_description,
-            compressed_profile=compressed_profile
-        )
+        prompt = self.unified_prompt.replace("{job_description}", job_description)
+        prompt = prompt.replace("{compressed_profile}", compressed_profile)
         
         raw_response = gemini_client.generate_resume(prompt)
+        
+        # DEBUG: Print the exact text received from Gemini
+        print("\n" + "!"*50)
+        print("RAW GEMINI RESPONSE (START)")
+        print("!"*50)
+        print(raw_response)
+        print("\n" + "!"*50)
+        print("RAW GEMINI RESPONSE (END)")
+        print("!"*50 + "\n")
+
         
         # 4. Parse the structured response
         logger.info(f"[{request_id}] Parsing AI response...")
@@ -78,7 +86,7 @@ class ResumeService:
         
         # Extract analysis JSON
         analysis_match = re.search(
-            r"===ANALYSIS_START===\s*(\{.*?\})\s*===ANALYSIS_END===",
+            r'===ANALYSIS_START===\s*(.*?)\s*===ANALYSIS_END===',
             raw_response,
             re.DOTALL
         )

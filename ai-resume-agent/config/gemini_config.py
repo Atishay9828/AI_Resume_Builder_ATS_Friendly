@@ -12,5 +12,4 @@ generation_config = {
   "temperature": 0.2, # Keep it low to prevent hallucinations
   "top_p": 0.95,
   "top_k": 40,
-  "max_output_tokens": 4096,
 }

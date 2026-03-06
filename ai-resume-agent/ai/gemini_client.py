@@ -1,11 +1,12 @@
 import time
+import random
 import google.generativeai as genai
 from config.gemini_config import configure_gemini, generation_config
 
-# Model fallback chain (2.5 minimum, with 2.0 as emergency fallback)
+# Model fallback chain (User requested 2.5 minimum, try pro first)
 MODEL_CHAIN = [
+    "models/gemini-2.5-pro",
     "models/gemini-2.5-flash",
-    "models/gemini-2.0-flash",
 ]
 
 class GeminiClient:
@@ -20,18 +21,24 @@ class GeminiClient:
             for attempt in range(retries):
                 try:
                     response = model.generate_content(prompt)
+                    # DEBUG: Print finish reason to see why it stops
+                    try:
+                        reason = response.candidates[0].finish_reason
+                        print(f"  [DEBUG] Gemini Finish Reason: {reason}")
+                    except Exception as e:
+                        print(f"  [DEBUG] Failed to get finish reason: {e}")
                     return response.text
                     
                 except Exception as e:
-                    if "429" in str(e):
+                    if "429" in str(e) or "quota" in str(e).lower():
                         wait = (2 ** attempt) + random.uniform(0, 1)
-                        print(f"[Rate limit] retrying in {wait:.2f}s")
+                        print(f"  [Rate limit] Retrying {model.model_name} in {wait:.2f}s...")
                         time.sleep(wait)
                         continue
                     else:
                         raise e
 
-        raise Exception("All Gemini models failed.")
+        raise Exception("All Gemini models failed due to rate limits.")
 
     def generate_resume(self, prompt: str) -> str:
         """Sends the resume generation prompt to Gemini"""

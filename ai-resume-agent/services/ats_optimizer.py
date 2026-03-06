@@ -19,33 +19,30 @@ class ATSOptimizer:
             flags=re.UNICODE,
         )
         markdown_resume = emoji_pattern.sub("", markdown_resume)
-
-        # Normalize bullets
+        
+        # Ensure plain text list bullets
         markdown_resume = markdown_resume.replace('•', '-')
         markdown_resume = markdown_resume.replace('◦', '-')
-
-        # Remove bold / markdown emphasis
+        
+        # Remove markdown emphasis for pure ATS parsing
         markdown_resume = markdown_resume.replace("**", "")
         markdown_resume = markdown_resume.replace("__", "")
-
-        # Remove markdown headings
-        markdown_resume = re.sub(r'^#+\s*', '', markdown_resume, flags=re.MULTILINE)
-
-        # Fix spacing issues
+        
+        # Fix spacing issues safely (e.g. IBMCognos -> IBM Cognos)
         markdown_resume = re.sub(r'(?<=[a-zA-Z])(?=[A-Z][a-z])', ' ', markdown_resume)
         markdown_resume = re.sub(r'(\w)\(', r'\1 (', markdown_resume)
-
-        # Remove tables
+        
+        # Remove markdown tables
         lines = markdown_resume.split('\n')
         cleaned_lines = []
         for line in lines:
             if '|' in line:
                 line = line.replace('|', ' ')
             cleaned_lines.append(line)
-
+            
         markdown_resume = '\n'.join(cleaned_lines)
 
         # Remove excessive blank lines
         markdown_resume = re.sub(r'\n{3,}', '\n\n', markdown_resume)
-
+                
         return markdown_resume.strip()
