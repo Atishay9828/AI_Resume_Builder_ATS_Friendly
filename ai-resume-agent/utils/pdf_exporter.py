@@ -31,8 +31,9 @@ class PDFExporter:
         Converts markdown resume to PDF using templates.
         """
         try:
-            # Convert markdown to HTML
-            html_text = markdown.markdown(markdown_text)
+            # Convert markdown to HTML, enable extra extension to parse markdown inside <div> tags
+            # nl2br ensures single newlines become hard breaks (<br>)
+            html_text = markdown.markdown(markdown_text, extensions=['extra', 'nl2br'])
             
             # Load the ATS HTML template
             template = self.env.get_template("ats_template.html")
@@ -44,13 +45,13 @@ class PDFExporter:
             os.makedirs(output_dir, exist_ok=True)
             output_path = os.path.join(output_dir, filename)
             
-            # Using pdfkit requires wkhtmltopdf installed on the system
+            # Set pdfkit margins directly so text is physically indented from edges
             options = {
                 'page-size': 'Letter',
-                'margin-top': '0',
-                'margin-right': '0',
-                'margin-bottom': '0',
-                'margin-left': '0',
+                'margin-top': '8mm',
+                'margin-right': '8mm',
+                'margin-bottom': '8mm',
+                'margin-left': '11mm', # Extra padding on left side as requested
                 'encoding': "UTF-8",
                 'no-outline': None,
                 'disable-smart-shrinking': ''

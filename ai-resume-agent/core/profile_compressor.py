@@ -12,35 +12,49 @@ class ProfileCompressor:
             f"{info.get('name','')} | {info.get('email','')} | {info.get('phone','')} | {info.get('location','')}"
         )
 
-        # Skills (Flattened)
+        # Skills (Categorized)
         skills = profile_data.get("skills", {})
-        flat_skills = []
-        for items in skills.values():
-            flat_skills.extend(items)
+        skill_lines = []
+        for category, items in skills.items():
+            if items:
+                # Capitalize category name (e.g. data_analysis -> Data Analysis)
+                cat_name = category.replace('_', ' ').title()
+                skill_lines.append(f"{cat_name}: " + ", ".join(items))
+                
+        if skill_lines:
+            sections.append("Skills:\n" + "\n".join(skill_lines))
 
-        if flat_skills:
-            sections.append("Skills: " + ", ".join(sorted(set(flat_skills))))
-
-        # Experience (Max 2 bullets)
+        # Experience
         exp_lines = []
         for exp in profile_data.get("experience", []):
-            header = f"{exp.get('role','')} @ {exp.get('company','')} ({exp.get('date','')})"
+            header = f"Role: {exp.get('role','')} | Company: {exp.get('company','')} | Date: {exp.get('date','')}"
             bullets = exp.get("bullets") or [exp.get("description","")]
-            bullet_line = "; ".join(bullets[:2])  # limit bullet count
+            bullet_line = "\n".join([f"* {b}" for b in bullets])
             tech = ", ".join(exp.get("technologies", []))
-            exp_lines.append(f"{header} | {bullet_line} | Tech: {tech}")
+            exp_lines.append(f"{header}\n{bullet_line}\nTech: {tech}")
 
         if exp_lines:
-            sections.append("Exp: " + " || ".join(exp_lines))
+            sections.append("Experience:\n" + "\n\n".join(exp_lines))
 
         # Projects
         proj_lines = []
         for proj in profile_data.get("projects", []):
+            name = proj.get("name", "")
+            github = proj.get("github", "")
+            if github and not github.startswith("http"):
+                github = "https://" + github
+            header = f"[{name}]({github})" if github else name
+            
             tech = ", ".join(proj.get("technologies", []))
-            proj_lines.append(f"{proj.get('name','')} ({tech})")
+            bullets = []
+            if proj.get("description"): bullets.append(proj.get("description"))
+            if proj.get("impact"): bullets.append(proj.get("impact"))
+            bullet_line = "\n".join([f"* {b}" for b in bullets])
+            
+            proj_lines.append(f"{header}\n{bullet_line}\nTech: {tech}")
 
         if proj_lines:
-            sections.append("Projects: " + " | ".join(proj_lines))
+            sections.append("Projects:\n" + "\n\n".join(proj_lines))
 
         # Education
         edu_lines = []
@@ -52,13 +66,20 @@ class ProfileCompressor:
                 line += f" | Coursework: {coursework}"
             edu_lines.append(line)
         if edu_lines:
-            sections.append("Education: " + " || ".join(edu_lines))
+            sections.append("Education:\n" + "\n".join(edu_lines))
 
         # Certifications
         cert_lines = []
         for cert in profile_data.get("certifications", []):
-            cert_lines.append(f"{cert.get('name','')} ({cert.get('provider','')}, {cert.get('date','')})")
+            name = cert.get("name", "")
+            provider = cert.get("provider", "")
+            date = cert.get("date", "")
+            url = cert.get("url", "")
+            cert_data = f"{name}\n{provider} | {date}"
+            if url:
+                cert_data += f"\n[View Certificate]({url})"
+            cert_lines.append(cert_data)
         if cert_lines:
-            sections.append("Certs: " + " | ".join(cert_lines))
+            sections.append("Certifications:\n" + "\n\n".join(cert_lines))
 
         return "\n".join(sections)

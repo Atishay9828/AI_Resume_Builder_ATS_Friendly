@@ -4,6 +4,7 @@ import json
 import re
 from core.profile_loader import ProfileLoader
 from core.profile_compressor import ProfileCompressor
+from services.post_processor import PostProcessor
 from services.ats_optimizer import ATSOptimizer
 from utils.pdf_exporter import PDFExporter
 from ai.gemini_client import gemini_client
@@ -13,6 +14,7 @@ class ResumeService:
     def __init__(self):
         self.profile_loader = ProfileLoader()
         self.profile_compressor = ProfileCompressor()
+        self.post_processor = PostProcessor()
         self.ats_optimizer = ATSOptimizer()
         self.pdf_exporter = PDFExporter()
         
@@ -52,16 +54,19 @@ class ResumeService:
         print("RAW GEMINI RESPONSE (END)")
         print("!"*50 + "\n")
 
-        
         # 4. Parse the structured response
         logger.info(f"[{request_id}] Parsing AI response...")
         analysis, resume_text = self._parse_response(raw_response)
         
         logger.info(f"[{request_id}] Match Score: {analysis.get('match_score', 'N/A')}%")
 
-        # 5. Optimize for ATS formatting
+        # 5. Apply Post Processing (Injects data without LLM overhead)
+        logger.info(f"[{request_id}] Injecting static profile data (LinkedIn, Links, etc.)...")
+        processed_resume = self.post_processor.process(resume_text, profile_data, "atishay9828")
+
+        # 6. Optimize for ATS formatting
         logger.info(f"[{request_id}] Applying ATS formatting rules...")
-        optimized_resume = self.ats_optimizer.optimize(resume_text)
+        optimized_resume = self.ats_optimizer.optimize(processed_resume)
 
         # 6. Export PDF
         logger.info(f"[{request_id}] Exporting final document...")

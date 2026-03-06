@@ -33,12 +33,30 @@ OUTPUT FORMAT (strict):
 
 RULES:
 - Use ONLY candidate profile data
-- Do not invent experience
+- DO NOT rewrite, shorten, or summarize project descriptions or experience bullets. Use them exactly as provided.
 - Simple markdown, single column
-- Bullet points with "-"
 - Include metrics or technical details where possible
-- Group skills by category on separate lines (e.g. Programming, Data Analysis, Visualization, Databases, Tools)
 - OUTPUT STRICTLY VALID JSON. Do NOT use literal newlines (\n) inside JSON strings.
+
+SECTION FORMATTING:
+1. SUMMARY: Start with ## SUMMARY. A strong professional summary.
+2. SKILLS: Start with ## SKILLS. Each category must be on one line. Skills should be comma separated. Do NOT use bullet points. Vertical spacing must be tight.
+Example:
+Programming: Python, R, FastAPI, React
+Data Analysis: Pandas, NumPy, SQL
+3. EXPERIENCE: Start with ## EXPERIENCE. Use the exact bullets from the profile.
+4. PROJECTS: Start with ## PROJECTS. Project titles must be a clickable GitHub link. Include all bullet points exactly as provided.
+Example:
+### [Project Name](link)
+* bullet point 1
+* bullet point 2
+Tech: Python, FastAPI
+5. EDUCATION: Start with ## EDUCATION. Simple format.
+6. CERTIFICATIONS: Start with ## CERTIFICATIONS. Each certification must include a clickable certificate link on the next line.
+Example:
+### Excel Basics
+IBM | Feb 2026
+[View Certificate](url)
 
 SECTION ORDER:
 Summary

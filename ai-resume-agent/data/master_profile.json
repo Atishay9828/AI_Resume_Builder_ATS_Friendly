@@ -7,7 +7,6 @@
     "linkedin": "linkedin.com/in/atishay9828",
     "location": "Ludhiana, Punjab, India"
   },
-
   "education": [
     {
       "degree": "Bachelor of Engineering in Computer Engineering",
@@ -31,7 +30,6 @@
       "year": "Apr 2021 - Apr 2023"
     }
   ],
-
   "skills": {
     "languages": [
       "Python",
@@ -71,7 +69,6 @@
       "Dashboard Development"
     ]
   },
-
   "experience": [
     {
       "role": "Finance and Documentation Manager",
@@ -91,7 +88,6 @@
       ]
     }
   ],
-
   "projects": [
     {
       "name": "Hybrid GenAI Transaction Categorization",
@@ -135,17 +131,18 @@
       "github": "github.com/Atishay9828/Fast-and-Curious_Car-Analysis"
     }
   ],
-
   "certifications": [
     {
       "name": "Excel Basics for Data Analysis",
       "provider": "IBM",
-      "date": "Feb 2026"
+      "date": "Feb 2026",
+      "url": "https://www.coursera.org/"
     },
     {
       "name": "Data Visualization and Dashboards with Excel and Cognos",
       "provider": "IBM",
-      "date": "Feb 2026"
+      "date": "Feb 2026",
+      "url": "https://www.coursera.org/"
     }
   ]
 }

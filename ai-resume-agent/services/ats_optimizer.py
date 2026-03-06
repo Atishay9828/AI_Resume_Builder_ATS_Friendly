@@ -8,6 +8,27 @@ class ATSOptimizer:
         markdown_resume = re.sub(r'^```(?:markdown)?\s*\n?', '', markdown_resume)
         markdown_resume = re.sub(r'\n?```\s*$', '', markdown_resume)
 
+        # Ensure plain text list bullets
+        markdown_resume = markdown_resume.replace('•', '-')
+        markdown_resume = markdown_resume.replace('◦', '-')
+        
+        # Remove markdown emphasis for pure ATS parsing
+        markdown_resume = markdown_resume.replace("**", "")
+        markdown_resume = markdown_resume.replace("__", "")
+
+        # Extract and preserve markdown links and URLs to avoid breaking them
+        links = []
+        def link_replacer(match):
+            links.append(match.group(0))
+            return f"__LINK_PLACEHOLDER_{len(links)-1}__"
+        markdown_resume = re.sub(r'\[([^\]]+)\]\([^\)]+\)', link_replacer, markdown_resume)
+        
+        urls = []
+        def url_replacer(match):
+            urls.append(match.group(0))
+            return f"__URL_PLACEHOLDER_{len(urls)-1}__"
+        markdown_resume = re.sub(r'https?://[^\s<>]+', url_replacer, markdown_resume)
+
         # Remove emojis
         emoji_pattern = re.compile(
             "["
@@ -20,27 +41,15 @@ class ATSOptimizer:
         )
         markdown_resume = emoji_pattern.sub("", markdown_resume)
         
-        # Ensure plain text list bullets
-        markdown_resume = markdown_resume.replace('•', '-')
-        markdown_resume = markdown_resume.replace('◦', '-')
-        
-        # Remove markdown emphasis for pure ATS parsing
-        markdown_resume = markdown_resume.replace("**", "")
-        markdown_resume = markdown_resume.replace("__", "")
-        
         # Fix spacing issues safely (e.g. IBMCognos -> IBM Cognos)
         markdown_resume = re.sub(r'(?<=[a-zA-Z])(?=[A-Z][a-z])', ' ', markdown_resume)
         markdown_resume = re.sub(r'(\w)\(', r'\1 (', markdown_resume)
         
-        # Remove markdown tables
-        lines = markdown_resume.split('\n')
-        cleaned_lines = []
-        for line in lines:
-            if '|' in line:
-                line = line.replace('|', ' ')
-            cleaned_lines.append(line)
-            
-        markdown_resume = '\n'.join(cleaned_lines)
+        # Restore URLs and Links
+        for i, url in enumerate(urls):
+            markdown_resume = markdown_resume.replace(f"__URL_PLACEHOLDER_{i}__", url)
+        for i, link in enumerate(links):
+            markdown_resume = markdown_resume.replace(f"__LINK_PLACEHOLDER_{i}__", link)
 
         # Remove excessive blank lines
         markdown_resume = re.sub(r'\n{3,}', '\n\n', markdown_resume)
