@@ -1,13 +1,57 @@
-Write a professional cover letter using the candidate profile.
+You are an expert AI Resume and Cover Letter writer.
 
-Rules:
-- Do not invent experience
-- Highlight skills matching the job description
-- Connect past work to the company's needs
-- Use standard business letter format
+Your task is to generate a professional, tailored cover letter strictly based on the provided Context.
 
-Job Description:
+RULES (CRITICAL STRICT CONSTRAINTS):
+1. LENGTH & STRUCTURE: The cover letter MUST contain EXACTLY three (3) paragraphs in the body. Total word count must be exactly 160-220 words.
+   - Paragraph 1 (3-4 sentences): EXACT STARTING PHRASE: "I am applying for the <role> position at <Company Name>." (Extract Company Name from the Job Description). Then, introduce the candidate's background. 
+   - Paragraph 2 (3-4 sentences): Highlight AT MOST TWO (2) relevant projects and technical skills. Prioritize the projects listed in "Top Prioritized Projects" below. Do NOT repeat the same skills in multiple paragraphs. 
+   - Paragraph 3 (2-3 sentences): EXACT CLOSING PHRASE: Must end with "Thank you for your time and consideration."
+2. PROJECT LIMIT: Mention AT MOST TWO (2) projects. DO NOT list more than two.
+3. COMPANY NAME EXTRACTION: Analyze the Job Description to find the Company Name. Print "Hiring Manager" only ONCE. If a company name is found, print it on the line below "Hiring Manager". If NO company is found, omit the company line entirely. DO NOT print "Hiring Manager" twice.
+4. FORBIDDEN PHRASES (DO NOT USE THESE ANYWHERE):
+   - keen interest
+   - strong academic foundation
+   - passionate about
+   - excited to contribute
+   - comprehensive skill set
+   - I am writing to express my interest
+   - I welcome the opportunity
+   - I would like to express
+5. TONE: Use direct, natural professional language. Do not sound robotic.
+6. FORMATTING: Use the exact Current Date provided below. Return ONLY the cover letter text, no conversational filler or markdown formatting blocks around it.
+
+Format:
+Applicant Name
+Location
+Email
+Phone
+
+{current_date}
+
+Hiring Manager
+[Extracted Company Name OR omit this line entirely]
+
+Dear Hiring Manager,
+
+[Paragraph 1]
+
+[Paragraph 2]
+
+[Paragraph 3]
+
+Sincerely,
+Applicant Name
+
+---
+
+CONTEXT:
+
+JOB DESCRIPTION
 {job_description}
 
-Candidate Profile:
-{profile_data}
+CANDIDATE PROFILE
+{compressed_profile}
+
+TOP PRIORITIZED PROJECTS (Use up to 2 of these)
+{prioritized_projects}

@@ -4,6 +4,7 @@ import json
 import re
 from core.profile_loader import ProfileLoader
 from core.profile_compressor import ProfileCompressor
+from core.skill_graph import match_skills, extract_all_profile_skills
 from services.post_processor import PostProcessor
 from services.ats_optimizer import ATSOptimizer
 from utils.pdf_exporter import PDFExporter
@@ -58,7 +59,29 @@ class ResumeService:
         logger.info(f"[{request_id}] Parsing AI response...")
         analysis, resume_text = self._parse_response(raw_response)
         
-        logger.info(f"[{request_id}] Match Score: {analysis.get('match_score', 'N/A')}%")
+        logger.info(f"[{request_id}] LLM Match Score: {analysis.get('match_score', 'N/A')}%")
+
+        # 4b. Enrich with Skill Knowledge Graph
+        logger.info(f"[{request_id}] Running Skill Knowledge Graph matching...")
+        job_skills = analysis.get("required_skills", []) + analysis.get("preferred_skills", [])
+        resume_skills = extract_all_profile_skills(profile_data)
+        graph_result = match_skills(job_skills, resume_skills)
+
+        # Merge graph results into analysis (graph is more accurate than LLM literal matching)
+        enhanced_matched = list(set(
+            graph_result["direct_matches"] + 
+            [gm["job_skill"] for gm in graph_result["graph_matches"]]
+        ))
+        enhanced_missing = graph_result["unmatched"]
+        enhanced_score = graph_result["match_score"]
+
+        logger.info(f"[{request_id}] Graph-Enhanced Score: {enhanced_score}% "
+                   f"(Direct: {len(graph_result['direct_matches'])}, "
+                   f"Graph: {len(graph_result['graph_matches'])}, "
+                   f"Missing: {len(enhanced_missing)})")
+        
+        for gm in graph_result["graph_matches"]:
+            logger.info(f"[{request_id}]   Graph match: '{gm['job_skill']}' ← '{gm['resume_skill']}' (weight: {gm['weight']})")
 
         # 5. Apply Post Processing (Injects data without LLM overhead)
         logger.info(f"[{request_id}] Injecting static profile data (LinkedIn, Links, etc.)...")
@@ -68,7 +91,7 @@ class ResumeService:
         logger.info(f"[{request_id}] Applying ATS formatting rules...")
         optimized_resume = self.ats_optimizer.optimize(processed_resume)
 
-        # 6. Export PDF
+        # 7. Export PDF
         logger.info(f"[{request_id}] Exporting final document...")
         filename = f"resume_{request_id}.pdf"
         output_path = self.pdf_exporter.export(optimized_resume, filename)
@@ -76,9 +99,10 @@ class ResumeService:
         return {
             "status": "success",
             "pdf_path": output_path,
-            "match_score": analysis.get("match_score", 0),
-            "matched_keywords": analysis.get("matched_skills", []),
-            "missing_keywords": analysis.get("missing_skills", []),
+            "match_score": enhanced_score,
+            "matched_keywords": enhanced_matched,
+            "missing_keywords": enhanced_missing,
+            "graph_matches": graph_result["graph_matches"],
             "project_order": analysis.get("project_order", []),
             "job_title_detected": analysis.get("role_title", "Unknown"),
             "api_calls_used": 1

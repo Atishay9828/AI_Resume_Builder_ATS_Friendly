@@ -26,7 +26,7 @@ class PDFExporter:
         self.template_dir = os.path.join(settings.DATA_DIR, "resume_templates")
         self.env = Environment(loader=FileSystemLoader(self.template_dir))
         
-    def export(self, markdown_text: str, filename: str) -> str:
+    def export(self, markdown_text: str, filename: str, sub_dir: str = "resumes") -> str:
         """
         Converts markdown resume to PDF using templates.
         """
@@ -41,7 +41,7 @@ class PDFExporter:
             # Render the final HTML string
             styled_html = template.render(content=html_text)
             
-            output_dir = os.path.join(settings.OUTPUT_DIR, "resumes")
+            output_dir = os.path.join(settings.OUTPUT_DIR, sub_dir)
             os.makedirs(output_dir, exist_ok=True)
             output_path = os.path.join(output_dir, filename)
             
@@ -63,7 +63,9 @@ class PDFExporter:
         except Exception as e:
             logger.error(f"Error generating PDF: {str(e)}")
             # Fallback to saving as markdown natively
-            output_path = os.path.join(settings.OUTPUT_DIR, "resumes", filename.replace(".pdf", ".md"))
+            output_dir = os.path.join(settings.OUTPUT_DIR, sub_dir)
+            os.makedirs(output_dir, exist_ok=True)
+            output_path = os.path.join(output_dir, filename.replace(".pdf", ".md"))
             with open(output_path, "w", encoding="utf-8") as f:
                 f.write(markdown_text)
             logger.info(f"Saved Markdown fallback: {output_path}")

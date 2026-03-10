@@ -19,7 +19,7 @@ export default function AnalysisCard({ result, isLoading }) {
         );
     }
 
-    const { match_score, matched_keywords, missing_keywords } = result;
+    const { match_score, matched_keywords, missing_keywords, graph_matches } = result;
     const confPct = Math.max(0, Math.min(100, Number(match_score))) / 100;
 
     return (
@@ -68,6 +68,28 @@ export default function AnalysisCard({ result, isLoading }) {
                     )}
                 </div>
             </div>
+
+            {/* Graph Matches (fuzzy / related skills) */}
+            {graph_matches && graph_matches.length > 0 && (
+                <div className="mb-5">
+                    <h3 className="text-sm font-semibold flex items-center gap-2 text-amber-400 mb-3">
+                        <Info className="w-4 h-4" />
+                        Related Skills
+                        <span className="text-xs font-normal text-neutral-500 ml-auto">({graph_matches.length})</span>
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                        {graph_matches.map((gm, idx) => (
+                            <span
+                                key={idx}
+                                className="px-3 py-1 text-xs font-medium rounded-full bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/30"
+                                title={`JD wants "${gm.job_skill}" → your profile has "${gm.resume_skill}"`}
+                            >
+                                {gm.job_skill} ← {gm.resume_skill}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             {/* Missing Skills */}
             <div>
